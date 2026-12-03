@@ -100,4 +100,4 @@ Ninguno toca tus notas ni tu memoria.
 - No crea la fase 3 ni las llamadas. Esas se configuran con Focus.
 
 ---
-Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/

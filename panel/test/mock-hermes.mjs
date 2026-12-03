@@ -1,4 +1,4 @@
-// Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+// Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/
 // Simulador de la API local de Hermes para probar el panel sin Hermes real.
 // Uso: node panel/test/mock-hermes.mjs   (puerto: MOCK_PUERTO, clave: API_SERVER_KEY, por defecto 8643)
 import http from 'node:http';

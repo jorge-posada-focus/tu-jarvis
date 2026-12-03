@@ -65,4 +65,4 @@ Antes de actualizar, haz la copia de seguridad.
 - Una tarea programada no puede crear otras tareas. Eso se pide desde el chat, y se puede revisar.
 
 ---
-Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/

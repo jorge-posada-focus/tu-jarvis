@@ -1,4 +1,4 @@
-# Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+# Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/
 import importlib.util, pathlib
 p = pathlib.Path(__file__).resolve().parent.parent / "__init__.py"
 s = importlib.util.spec_from_file_location("confirmar", p); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)

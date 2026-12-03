@@ -53,4 +53,4 @@ Lo mismo vale para cualquier otro comando `hermes` de estas páginas (`cron`, `p
 Todo lo que está dentro de `.jarvis` es local y no se sube a git.
 
 ---
-Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/

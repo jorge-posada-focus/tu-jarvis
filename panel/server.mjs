@@ -1,4 +1,4 @@
-// Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+// Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/
 // Panel local de Jarvis. Un solo archivo, sin dependencias.
 // Escucha solo en 127.0.0.1. Las claves (API_SERVER_KEY, ELEVENLABS_*) nunca salen de aqui.
 import http from 'node:http';
@@ -522,7 +522,7 @@ if (esPrincipal) {
   const servidor = crearServidor(config);
   servidor.listen(config.puerto, '127.0.0.1', () => {
     console.log(`Panel de ${config.nombre} listo en http://localhost:${config.puerto}`);
-    console.log('Tu Jarvis, creado por Jorge Posada (Focus), con ayuda de Claude.');
+    console.log('Tu Jarvis, creado por Jorge Posada (Focus).');
     console.log('Solo responde a esta computadora. Para cerrarlo, ejecuta el script parar del repo (parar.ps1 o parar.sh).');
   });
 }

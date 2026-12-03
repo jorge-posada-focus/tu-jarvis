@@ -36,4 +36,4 @@ La guía publicada el 6 de noviembre de 2026 se probó con la versión 0.21. Los
 Las notas de la investigación que sostienen estas páginas (costos, API de Hermes, voz) viven en la carpeta `investigacion/` del proyecto, fuera de este repositorio.
 
 ---
-Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/

@@ -1,6 +1,6 @@
 # Autoría
 
-Tu Jarvis fue creado por **Jorge Posada** (Focus), con ayuda de Claude, el asistente de Anthropic.
+Tu Jarvis fue creado por **Jorge Posada** (Focus).
 
 Guía paso a paso: https://recursos.focusagents.cloud/tu-propio-jarvis/
 

@@ -36,4 +36,4 @@ Son las tareas con horario. La principal es la de las 6:00 a. m.: lee tus pendie
 El panel es la pantalla verde que se abre en `http://localhost:8765`. Es un sitio que corre solo en tu computador y te deja escribirle al Jarvis desde el navegador, sin pasar por Telegram. No es una pieza de Hermes: es el panel de este repositorio, y habla con Hermes por su API local. Qué hace y qué no hace todavía está en [09-siguiente-nivel.md](09-siguiente-nivel.md).
 
 ---
-Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/

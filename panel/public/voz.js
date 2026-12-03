@@ -1,4 +1,4 @@
-// Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+// Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/
 // Voz del navegador. Dictado con Web Speech API, nivel del microfono con AnalyserNode
 // y lectura en voz alta por frases con speechSynthesis. No guarda audio.
 

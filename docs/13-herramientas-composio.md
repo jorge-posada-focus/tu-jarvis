@@ -49,4 +49,4 @@ Escríbele: "Envíame un correo de prueba a mi propia dirección". Debe salir la
 Para ver si el plugin está activo: `hermes plugins list` con `HERMES_HOME` apuntando a tu carpeta.
 
 ---
-Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/

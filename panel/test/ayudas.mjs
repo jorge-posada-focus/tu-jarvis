@@ -1,4 +1,4 @@
-// Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+// Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/
 // Ayudantes compartidos por las pruebas. No es un archivo de pruebas.
 import { spawn } from 'node:child_process';
 import http from 'node:http';

@@ -50,4 +50,4 @@ Si vuelves a correr el instalador, lo reemplaza por la plantilla con tu nombre. 
 - Las notas no se resumen solas. Cuando un archivo se llena, Jarvis junta o borra entradas, según la guía. Revisa lo que hay de vez en cuando.
 
 ---
-Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/

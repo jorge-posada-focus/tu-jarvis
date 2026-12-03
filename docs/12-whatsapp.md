@@ -44,4 +44,4 @@ Quién le puede hablar: en autochat, solo tu número, que el script lee al vincu
 El puente de Hermes con WhatsApp funciona: Jorge lo probó él mismo. Lo que falta probar es solo el script `instalar\whatsapp.ps1` (la página con el QR y el reinicio automático). Mac y Linux todavía no tienen el script (`whatsapp.sh`).
 
 ---
-Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/

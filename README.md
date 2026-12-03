@@ -1,6 +1,6 @@
 # Tu Jarvis
 
-Creado por Jorge Posada (Focus), con ayuda de Claude. Más en [AUTORIA.md](AUTORIA.md).
+Creado por Jorge Posada (Focus). Más en [AUTORIA.md](AUTORIA.md).
 
 Un asistente personal con IA que corre en tu computador. Por dentro usa Hermes Agent; por fuera tiene un panel para escribirle desde el navegador y, si quieres, una tarea que te escribe a las 6:00 a. m.
 

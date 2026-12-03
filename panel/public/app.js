@@ -1,4 +1,4 @@
-// Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+// Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/
 import { crearNucleo } from './nucleo.js';
 import { crearParser } from './sse.mjs';
 import { hayDictado, haySintesis, crearDictado, seguirNivel, crearHabla, activarEleven, usaEleven } from './voz.js';

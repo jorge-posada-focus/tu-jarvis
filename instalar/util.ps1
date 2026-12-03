@@ -1,4 +1,4 @@
-﻿# Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+﻿# Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/
 # Funciones compartidas de los scripts de Windows (PowerShell 5.1).
 # Se cargan con:  . "$PSScriptRoot\util.ps1"
 # Al cargarse no hacen nada más que definir funciones.

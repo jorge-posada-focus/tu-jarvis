@@ -1,4 +1,4 @@
-// Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+// Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/
 // Parser de Server-Sent Events. Lo usan el servidor (lee a Hermes) y el navegador (lee al panel).
 // Acepta datos partidos entre trozos y finales de linea CRLF, CR o LF.
 export function crearParser(alEvento) {

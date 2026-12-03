@@ -1,4 +1,4 @@
-# Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+# Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/
 name: confirmar-acciones
 version: "0.1.0"
 description: "Obliga a pedir permiso a la persona antes de que Composio envie, borre, publique, comparta o cobre. Usa el mismo permiso de Hermes que el panel ya muestra, asi que el modelo no puede saltarselo."

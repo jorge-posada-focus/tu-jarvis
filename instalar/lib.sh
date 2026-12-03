@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+# Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/
 # Funciones compartidas de los scripts de Linux y Mac.
 # Compatible con bash 3.2 (el que trae macOS): sin arreglos asociativos, mapfile ni ${v,,}.
 # Se carga con:  . "$DIR/lib.sh"

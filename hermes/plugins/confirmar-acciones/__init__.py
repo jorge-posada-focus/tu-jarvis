@@ -1,4 +1,4 @@
-# Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+# Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/
 """Confirmar acciones: toda accion de Composio que salga hacia otras personas o borre algo
 pasa por el permiso de Hermes (el panel muestra la tarjeta Aceptar/Rechazar).
 Sin persona presente (tarea de las 6:00, por ejemplo) Hermes la bloquea: falla cerrado."""

@@ -59,4 +59,4 @@ Si cambiaste `PANEL_PUERTO` en el `.env` del servidor, cambia los dos números d
 - Hermes en el servidor tiene el mismo acceso a sus propios archivos. Revisa [07-seguridad.md](07-seguridad.md) antes de dejarlo corriendo solo.
 
 ---
-Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+Tu Jarvis · creado por Jorge Posada (Focus) · https://recursos.focusagents.cloud/tu-propio-jarvis/
