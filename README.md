@@ -12,7 +12,7 @@ Si algo está mal, no debería estar o no se entiende, dímelo con confianza y c
 
 Es tuyo: personalízalo como quieras. Cámbiale el nombre, el color, la voz, las tareas y la personalidad, quítale lo que no necesites o cámbiale el código. No tienes que seguir mi forma. Si algo te sirve más de otra manera, hazlo.
 
-Este mismo Jarvis se puede llevar a negocios como asistente operativo y cobrarse como instalación (mi referencia, subjetiva: hasta más de 200 USD). Es el objetivo de la fase 3 de la guía.
+Este mismo Jarvis se puede llevar a negocios como asistente operativo y cobrarse como instalación (un negocio puede pagar más de 500 USD por un asistente que le lleva la operación). Es el objetivo de la fase 3 de la guía.
 
 ## Antes de empezar
 
