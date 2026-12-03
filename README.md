@@ -61,7 +61,7 @@ Un servidor en la nube es un extra avanzado, para quien quiere Hermes prendido l
 
 ## Seguridad
 
-- El panel solo se abre en tu computador. No lo expongas a internet. Si usas un servidor, solo se ve con un túnel SSH (ver [docs/11-servidor-avanzado.md](docs/11-servidor-avanzado.md)).
+- En tu computador, el panel solo se abre ahí: no lo expongas a internet. Si quieres tu Jarvis prendido las 24 horas, lo recomendable es un servidor (VPS) con una dirección https y contraseña: `bash instalar/servidor.sh` lo deja listo (ver [docs/11-servidor-avanzado.md](docs/11-servidor-avanzado.md)).
 - Las claves son contraseñas: `API_SERVER_KEY`, la clave del modelo y el token de Telegram. No las compartas ni las pegues en un chat.
 - Antes de dejar tu Jarvis corriendo solo, lee [docs/07-seguridad.md](docs/07-seguridad.md).
 

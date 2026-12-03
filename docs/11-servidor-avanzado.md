@@ -1,61 +1,99 @@
-# Servidor en la nube (extra avanzado)
+# Tu Jarvis en un servidor, prendido las 24 horas
 
-Esta página es para quien quiere Hermes prendido las 24 horas, aunque su computador esté apagado. No es el camino principal. El camino principal es tu propio computador (ver el README). Si no sabes por qué quieres un servidor, probablemente no lo necesitas todavía.
+Si quieres que tu Jarvis corra todo el día, es bastante recomendable tenerlo en un servidor en internet (un VPS) en vez de en tu computador. Responde y corre sus tareas aunque tu PC esté apagado, y lo abres desde cualquier navegador con una dirección y una contraseña, sin abrir terminales ni túneles.
 
-## Cuándo tiene sentido
+Si lo usas unas horas al día, tu computador basta y es más simple (ver el README).
 
-- Quieres que la tarea de las 6:00 a. m. llegue aunque tu computador esté apagado o suspendido.
-- Tu computador no puede quedarse encendido todo el día.
+## Qué vas a tener
 
-Si lo que quieres es solo tener el asistente a mano, el computador basta.
+- Tu Jarvis prendido siempre. Si se cae, se reinicia solo. Si reinicias el servidor, arranca solo.
+- Una dirección https (por ejemplo `https://tu-dominio.com`) que abre una pantalla de contraseña y, al entrar, tu panel. Desde el computador o el celular, sin instalar nada.
+- La tarea de las 6:00 a. m. y las demás corren a su hora, aunque tu PC esté apagado.
 
 ## Lo que cuesta
 
-Estimado al 2 de diciembre de 2026, Hostinger KVM 1 (1 procesador, 4 GB de RAM, 50 GB):
+Un servidor pequeño cuesta entre 4 y 7 dólares al mes. Para Hermes busca 2 procesadores, 4 GB de memoria y Ubuntu 24.04. Hetzner, Contabo y otros sirven; Hostinger también, pero suele subir de precio al renovar. Los precios cambian: mira el de cada proveedor antes de pagar. Se suma a lo de la fase 2 si usas voz y un modelo de pago (ver [03-cerebro-y-costos.md](03-cerebro-y-costos.md)).
 
-- Primer plazo de 24 meses: unos USD 6,49 al mes.
-- Renovación: unos USD 11,99 al mes. La renovación casi se duplica, así que mira el precio antes de pagar.
-
-Se suma a lo de la fase 2 (ver [03-cerebro-y-costos.md](03-cerebro-y-costos.md)). Otros proveedores sirven igual; estas cifras son las de referencia.
+Un dominio propio es opcional. Sin dominio, el script usa una dirección gratis de la forma `IP.sslip.io`, que también funciona con https.
 
 ## Cómo se instala
 
-Se usa `instalar.sh` en un servidor Linux, con Ubuntu 24.04. [pendiente de prueba: instalación completa en servidor.]
+Estado: sin probar todavía en un servidor real. El panel con contraseña sí está probado con pruebas automáticas; el script del servidor no.
 
-Primero entra al servidor desde PowerShell, con la IP que te dio el proveedor:
+Necesitas un servidor nuevo y vacío: el script ocupa los puertos 80 y 443, así que no sirve en uno que ya tenga otra web o un panel de control.
+
+1. Contrata el servidor con Ubuntu 24.04 y entra a él. Desde PowerShell, con la IP que te dio el proveedor:
 
 ```
 ssh root@IP_DEL_SERVIDOR
 ```
 
-La primera vez te pregunta si confías en el servidor: escribe `yes`. Después pide la contraseña, que no se ve mientras la escribes. Es normal. Luego crea un usuario para tu Jarvis en vez de trabajar siempre como administrador:
+La primera vez te pregunta si confías en el servidor: escribe `yes`. La contraseña no se ve mientras la escribes. Es normal. Si prefieres no usar PowerShell, casi todos los proveedores traen una terminal dentro de su página.
+
+2. Descarga el repositorio:
 
 ```
-adduser jarvis
-usermod -aG sudo jarvis
-su - jarvis
+git clone https://github.com/jorge-posada-focus/tu-jarvis.git
+cd tu-jarvis
 ```
 
-Desde ahí, copia el repositorio, llena el `.env` y corre `bash instalar/instalar.sh`, como en cualquier otro equipo.
-
-## Cómo ver el panel desde tu computador
-
-El panel solo escucha dentro del servidor (`127.0.0.1`). No hay que abrir ningún puerto en el servidor, ni dejar el panel expuesto a internet. La única forma de verlo desde tu computador es un túnel SSH.
-
-Desde tu computador, en PowerShell (en Windows 10 y 11 viene el cliente `ssh`):
+3. Crea tu `.env` y llénalo, igual que en la fase 1:
 
 ```
-ssh -N -L 8765:127.0.0.1:8765 jarvis@IP_DEL_SERVIDOR
+cp .env.example .env
+nano .env
 ```
 
-Deja esa ventana abierta. Mientras esté abierta, el panel se ve en `http://localhost:8765` de tu computador. Cuando cierres la ventana, el túnel se cierra. [pendiente de prueba: el túnel y el chequeo de Host del panel a través de `localhost`.]
+Para guardar en `nano`: Ctrl+O, Enter y Ctrl+X.
 
-Si cambiaste `PANEL_PUERTO` en el `.env` del servidor, cambia los dos números del comando.
+4. Corre el script del servidor:
 
-## Qué no hace el servidor por ti
+```
+bash instalar/servidor.sh
+```
 
-- No abre el panel en internet. No lo hagas: las claves del `.env` son contraseñas.
-- No cambia el costo de la voz ni del modelo: esos siguen igual que en la fase 2.
+Te pregunta si tienes un dominio (Enter para usar `IP.sslip.io`) y la contraseña con la que vas a entrar al panel (mínimo 12 caracteres; si pulsas Enter, te genera una y te la muestra una sola vez). Después instala todo, deja Hermes y el panel como servicios y activa el https.
+
+5. Abre la dirección que te muestra al final, desde cualquier navegador, y escribe tu contraseña.
+
+Puedes volver a correr el script cuando quieras: no repite lo que ya está hecho.
+
+## Qué hace el script
+
+- Crea un usuario `jarvis` sin permisos de administrador y corre todo con él.
+- Instala Caddy, que consigue y renueva solo el certificado https, y le pasa el tráfico al panel.
+- Deja Hermes (`jarvis-hermes`) y el panel (`jarvis-panel`) como servicios que se reinician si se caen.
+- Activa el cortafuegos: solo quedan abiertos SSH, 80 y 443. El panel y Hermes siguen escuchando solo dentro del servidor.
+
+## Seguridad: lee esto
+
+Tu panel queda visible en internet. La única barrera es la contraseña, y detrás hay un asistente que puede actuar. Por eso:
+
+- Usa una contraseña larga y que no uses en ningún otro sitio. Doce caracteres es el mínimo; veinte o más es mejor.
+- El panel bloquea 15 minutos a quien falle 5 veces, y la sesión dura 7 días en cada navegador.
+- Las acciones que envían, borran o cobran siguen pidiendo tu permiso en el panel (ver [13-herramientas-composio.md](13-herramientas-composio.md)).
+- Si crees que la contraseña se filtró, cámbiala en `/home/jarvis/jarvis/.env` (`PANEL_CLAVE`) y corre `systemctl restart jarvis-panel`: todas las sesiones se cierran.
+- Las claves del `.env` siguen siendo contraseñas. El archivo queda legible solo por el usuario `jarvis`.
+- No hay verificación en dos pasos. Si lo vas a usar para algo delicado, pon el panel detrás de una VPN.
+
+## Comandos útiles
+
+```
+systemctl status jarvis-hermes jarvis-panel
+journalctl -u jarvis-panel -n 50
+journalctl -u jarvis-hermes -n 50
+systemctl restart jarvis-panel
+```
+
+## Si no abre
+
+- Que el dominio apunte a la IP del servidor (con `sslip.io` ya lo hace solo).
+- Que el proveedor deje abiertos los puertos 80 y 443 en su propio cortafuegos.
+- El primer https puede tardar un minuto en estar listo.
+
+## Qué no cambia el servidor
+
+- No cambia el costo de la voz ni del modelo: siguen igual que en la fase 2.
 - Hermes en el servidor tiene el mismo acceso a sus propios archivos. Revisa [07-seguridad.md](07-seguridad.md) antes de dejarlo corriendo solo.
 
 ---

@@ -4,12 +4,12 @@ Tu Jarvis tiene acceso a tu computador, a tu Telegram y a la cuenta de un provee
 
 ## Qué queda expuesto
 
-- El panel solo escucha en tu computador (`127.0.0.1`). No es visible desde otros equipos de tu red ni desde internet.
+- El panel solo escucha dentro de la máquina donde corre (`127.0.0.1`). En tu computador no es visible desde otros equipos ni desde internet. En un servidor, un proxy con https lo muestra detrás de una contraseña.
 - La API de Hermes también solo escucha en tu computador, y exige la clave `API_SERVER_KEY`.
 - El panel genera un código al arrancar y lo exige en cada pedido. Una página cualquiera abierta en tu navegador no puede hablarle al Jarvis.
 - Hermes tiene el mismo acceso a archivos que tu usuario de Windows o Linux. Puede leer tu `.env` del repositorio, donde están tus claves. Esto está en la documentación de Hermes (un perfil aísla su estado, no el sistema de archivos).
 
-Por eso el panel no se debe exponer a internet. Si usas un servidor y quieres verlo desde tu computador, la única forma es un túnel SSH, explicado en [11-servidor-avanzado.md](11-servidor-avanzado.md). No abras el puerto.
+Por eso, en tu computador no abras el puerto a internet. Si lo quieres en un servidor, usa el script que lo deja detrás de https y una contraseña (ver [11-servidor-avanzado.md](11-servidor-avanzado.md)), con una contraseña larga y que no repitas en otro sitio.
 
 ## Qué es una contraseña
 

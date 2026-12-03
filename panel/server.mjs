@@ -82,6 +82,9 @@ export function cargarConfig(entorno = process.env) {
     hermesPuerto: entero(v('API_SERVER_PORT', '8642'), 8642),
     hermesClave: clave.length >= 16 ? clave : '',
     hermesClaveCorta: clave.length > 0 && clave.length < 16,
+    // Acceso por internet con contraseña (solo en un servidor, detrás de HTTPS). Sin PANEL_CLAVE, el panel no pide nada.
+    clave: v('PANEL_CLAVE', ''),
+    dominio: v('PANEL_DOMINIO', '').toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, ''),
     elevenClave: v('ELEVENLABS_API_KEY', ''),
     elevenVoz: v('ELEVENLABS_VOICE_ID', ''),
     elevenAgente: v('ELEVENLABS_AGENT_ID', ''),
@@ -146,11 +149,30 @@ export function esSinModelo(codigo) {
   return !codigo || codigo === 'agent_error';
 }
 
+const MIN_CLAVE = 12;
+const SEGURIDAD_LOGIN = {
+  ...SEGURIDAD,
+  'Content-Security-Policy':
+    "default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+};
+
 export function crearServidor(config) {
   const TOKEN = crypto.randomBytes(24).toString('base64url');
   const P = config.puerto;
   const HOSTS = new Set([`localhost:${P}`, `127.0.0.1:${P}`]);
   const ORIGENES = new Set([`http://localhost:${P}`, `http://127.0.0.1:${P}`]);
+  // Acceso por internet: el panel sigue escuchando solo en 127.0.0.1; un proxy con HTTPS (Caddy) le pasa el tráfico.
+  const PIDE_CLAVE = config.clave.length > 0;
+  if (config.dominio) {
+    HOSTS.add(config.dominio);
+    ORIGENES.add(`https://${config.dominio}`);
+  }
+  const HUELLA_CLAVE = crypto.createHash('sha256').update(config.clave).digest('hex');
+  const DURACION_SESION = 7 * 24 * 3600 * 1000;
+  const MAX_FALLOS = 5;
+  const BLOQUEO = 15 * 60 * 1000;
+  const sesiones = new Map(); // token -> vence
+  const fallos = new Map(); // ip -> { n, hasta }
   const HERMES = `http://127.0.0.1:${config.hermesPuerto}`;
   const SESION = 'jarvis-panel-persona';
   const COLOR_DEFECTO = '#6bff9a';
@@ -468,6 +490,71 @@ export function crearServidor(config) {
     json(res, 200, { url: typeof dato.signed_url === 'string' ? dato.signed_url : '' });
   }
 
+  // Solo se confía en X-Forwarded-* si la conexión viene del propio servidor (el proxy).
+  function viaProxy(req) {
+    const a = req.socket.remoteAddress || '';
+    return a === '127.0.0.1' || a === '::1' || a === '::ffff:127.0.0.1';
+  }
+  function ipCliente(req) {
+    const xff = req.headers['x-forwarded-for'];
+    if (viaProxy(req) && typeof xff === 'string' && xff) return xff.split(',').pop().trim();
+    return req.socket.remoteAddress || '';
+  }
+  function esHttps(req) {
+    return viaProxy(req) && req.headers['x-forwarded-proto'] === 'https';
+  }
+  function sesionValida(req) {
+    const m = /(?:^|;\s*)jarvis_sesion=([A-Za-z0-9_-]{20,64})/.exec(req.headers.cookie || '');
+    if (!m) return false;
+    const vence = sesiones.get(m[1]);
+    if (!vence) return false;
+    if (vence < Date.now()) {
+      sesiones.delete(m[1]);
+      return false;
+    }
+    return true;
+  }
+  function paginaAcceso(res, req, codigo, mensaje) {
+    const html = `<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="color-scheme" content="dark">
+<title>${escapar(config.nombre)}</title><link rel="stylesheet" href="login.css"></head>
+<body><main><h1>${escapar(config.nombre)}</h1><p>Escribe tu contraseña para entrar.</p>
+<form method="post" action="/login"><label for="c">Contraseña</label>
+<input id="c" name="clave" type="password" autocomplete="current-password" autofocus required>
+<button type="submit">Entrar</button></form>
+${mensaje ? `<p class="error" role="alert">${escapar(mensaje)}</p>` : ''}
+</main><footer>Tu Jarvis · hecho por Jorge Posada</footer></body></html>`;
+    const cab = { ...SEGURIDAD_LOGIN, 'Content-Type': 'text/html; charset=utf-8' };
+    if (esHttps(req)) cab['Strict-Transport-Security'] = 'max-age=31536000';
+    res.writeHead(codigo, cab);
+    res.end(html);
+  }
+  async function iniciarSesion(req, res) {
+    const ip = ipCliente(req);
+    const estado = fallos.get(ip);
+    if (estado && estado.hasta > Date.now()) {
+      return paginaAcceso(res, req, 429, 'Demasiados intentos. Espera 15 minutos e inténtalo otra vez.');
+    }
+    const cuerpo = (await leerCuerpo(req, 2048)).toString('utf8');
+    const intento = new URLSearchParams(cuerpo).get('clave') || '';
+    const huella = crypto.createHash('sha256').update(intento).digest('hex');
+    if (!seguroIgual(huella, HUELLA_CLAVE)) {
+      const vencido = estado && estado.hasta > 0 && estado.hasta <= Date.now();
+      const n = (vencido ? 0 : estado?.n || 0) + 1;
+      fallos.set(ip, { n, hasta: n >= MAX_FALLOS ? Date.now() + BLOQUEO : 0 });
+      await new Promise((r) => setTimeout(r, 600));
+      return paginaAcceso(res, req, 401, 'Contraseña incorrecta.');
+    }
+    fallos.delete(ip);
+    if (sesiones.size > 100) sesiones.clear();
+    const token = crypto.randomBytes(32).toString('base64url');
+    sesiones.set(token, Date.now() + DURACION_SESION);
+    const cookie = `jarvis_sesion=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${DURACION_SESION / 1000}${esHttps(req) ? '; Secure' : ''}`;
+    res.writeHead(303, { ...SEGURIDAD, Location: '/', 'Set-Cookie': cookie });
+    res.end();
+  }
+
   async function ruteador(req, res) {
     const host = req.headers.host || '';
     if (!HOSTS.has(host)) return json(res, 403, { error: 'Host no permitido. Abre el panel desde http://localhost:' + P + '.' });
@@ -476,6 +563,18 @@ export function crearServidor(config) {
     if (req.method !== 'GET' && req.method !== 'POST') return json(res, 405, { error: 'Método no permitido.' });
 
     const ruta = new URL(req.url, 'http://localhost').pathname;
+    if (PIDE_CLAVE) {
+      if (req.method === 'GET' && ruta === '/login.css') return servirEstatico(res, ruta);
+      if (ruta === '/login') {
+        if (req.method === 'POST') return await iniciarSesion(req, res);
+        return paginaAcceso(res, req, 200, '');
+      }
+      if (!sesionValida(req)) {
+        if (ruta.startsWith('/api/')) return json(res, 401, { error: 'Inicia sesión para usar el panel.', login: true });
+        res.writeHead(302, { ...SEGURIDAD, Location: '/login' });
+        return res.end();
+      }
+    }
     if (!ruta.startsWith('/api/')) {
       if (req.method !== 'GET') return json(res, 405, { error: 'Método no permitido.' });
       return servirEstatico(res, ruta);
@@ -519,10 +618,15 @@ export function crearServidor(config) {
 const esPrincipal = process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
 if (esPrincipal) {
   const config = cargarConfig();
+  if (config.clave && config.clave.length < MIN_CLAVE) {
+    console.error(`PANEL_CLAVE es muy corta: usa al menos ${MIN_CLAVE} caracteres. El panel no arrancó.`);
+    process.exit(1);
+  }
   const servidor = crearServidor(config);
   servidor.listen(config.puerto, '127.0.0.1', () => {
     console.log(`Panel de ${config.nombre} listo en http://localhost:${config.puerto}`);
     console.log('Tu Jarvis, creado por Jorge Posada (Focus).');
+    if (config.clave) console.log(config.dominio ? `Acceso con contraseña por https://${config.dominio} (detrás de tu proxy HTTPS).` : 'Pide contraseña al entrar.');
     console.log('Solo responde a esta computadora. Para cerrarlo, ejecuta el script parar del repo (parar.ps1 o parar.sh).');
   });
 }

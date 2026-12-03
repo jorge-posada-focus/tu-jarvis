@@ -7,7 +7,7 @@ Un chat de IA espera a que le escribas. Un Jarvis vive en una máquina que sigue
 Es la máquina que se queda prendida. El camino principal es tu propio computador: es gratis y es lo que instala este repositorio.
 
 - En tu computador, Hermes corre mientras el computador esté encendido y sin suspensión. Si se apaga o se suspende, el Jarvis no te escribe a las 6:00 a. m. El instalador no cambia la configuración de energía: tienes que hacerlo tú, en Opciones de energía, para que no se suspenda cuando esté conectado a la corriente.
-- En un servidor en la nube (un VPS), Hermes queda prendido aunque cierres tu computador. Es un extra avanzado, para quien lo necesita de verdad. Cuesta una mensualidad y el panel solo se abre con un túnel SSH. Está explicado en [11-servidor-avanzado.md](11-servidor-avanzado.md).
+- En un servidor en la nube (un VPS), Hermes queda prendido aunque cierres tu computador. Es lo recomendable si lo vas a usar todos los días. Cuesta una mensualidad y el panel se abre desde cualquier navegador, con una dirección https y una contraseña. Está explicado en [11-servidor-avanzado.md](11-servidor-avanzado.md).
 
 ## Manos: el programa que lo deja hacer cosas
 
