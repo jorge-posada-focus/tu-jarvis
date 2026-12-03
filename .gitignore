@@ -1,0 +1,20 @@
+# Secretos: claves y tokens. Nunca se suben.
+.env
+
+# Datos locales del Jarvis: Hermes (su memoria y su configuración), notas, logs y PIDs.
+.jarvis/
+
+# Logs y temporales
+*.log
+*.tmp
+*.tmp.*
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Dependencias, si algún día las hay
+node_modules/

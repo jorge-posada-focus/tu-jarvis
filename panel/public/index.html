@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es" data-animacion="no" data-estado="reposo" data-vista="escribir">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="panel-token" content="__TOKEN__">
+<meta name="panel-nombre" content="__NOMBRE__">
+<meta name="panel-color" content="__COLOR__">
+<meta name="panel-fase" content="__FASE__">
+<title>Panel del asistente</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-escribir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><rect x="2.5" y="6" width="19" height="12"/><path d="M6 10h1M9.5 10h1M13 10h1M16.5 10h1M7 14h10"/></symbol>
+  <symbol id="i-hablar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+  <symbol id="i-llamar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 3.5h4l1.6 4.4-2.4 1.6a11 11 0 0 0 6.3 6.3l1.6-2.4 4.4 1.6v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="i-actividad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h7"/></symbol>
+  <symbol id="i-sistema" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M4 20V13M10 20V8M16 20v-5M22 20V4M2 20.5h21"/></symbol>
+  <symbol id="i-holo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="10" rx="5.5" ry="7"/><path d="M6.5 10h11M12 3v14M5 21h14"/></symbol>
+  <symbol id="i-herramienta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 9.5v5M12 17v.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3.5 4.5h17v12h-10l-5 4v-4h-2z"/></symbol>
+</svg>
+
+<canvas id="nucleo" class="escena" aria-hidden="true"></canvas>
+
+<a class="saltar" href="#conversacion">Ir a la conversación</a>
+
+<header class="barra">
+  <div class="barra-izq">
+    <p id="voz-indicador" class="voz-indicador" data-estado="apagado"><i aria-hidden="true"></i><span>Revisando la voz</span></p>
+    <ul class="estados" aria-label="Estado del panel">
+      <li id="hermes-estado" data-estado="revisando">Hermes: revisando</li>
+      <li id="fase">Fase 1</li>
+    </ul>
+  </div>
+  <div class="barra-centro">
+    <h1 id="nombre" class="nombre">Jarvis</h1>
+    <p class="reloj"><span id="hora">--:--</span><span id="segundos" class="segundos">00</span></p>
+    <p id="fecha" class="fecha"></p>
+    <p id="tarea" class="tarea"></p>
+  </div>
+  <div class="barra-der">
+    <p id="demo-etiqueta" class="demo" hidden>DEMO</p>
+    <div class="ajuste">
+      <label for="animacion">Animación</label>
+      <select id="animacion">
+        <option value="auto">Según el sistema</option>
+        <option value="si">Sí</option>
+        <option value="no">No</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main class="panel">
+  <div class="col-izq">
+    <section id="p-sistema" class="cristal sistema" aria-labelledby="t-sistema">
+      <h2 id="t-sistema" class="titulo"><svg aria-hidden="true"><use href="#i-sistema"/></svg>Estado del sistema</h2>
+      <ul class="barras">
+        <li id="b-hermes"><span class="etq">Hermes</span><span class="val">Revisando</span><span class="pista"><i></i></span></li>
+        <li id="b-modelo"><span class="etq">Modelo de IA</span><span class="val">Sin comprobar</span><span class="pista"><i></i></span></li>
+        <li id="b-mensajes"><span class="etq">Mensajes <small>de 50</small></span><span class="val">0</span><span class="pista"><i></i></span></li>
+        <li id="b-herramientas"><span class="etq">Herramientas <small>de 20</small></span><span class="val">0</span><span class="pista"><i></i></span></li>
+        <li id="b-respuesta"><span class="etq">Respuesta <small>de 10 s</small></span><span class="val">Sin datos</span><span class="pista"><i></i></span></li>
+      </ul>
+      <p id="sesion" class="pie">Sesión del panel 00:00:00</p>
+    </section>
+
+    <section id="p-herramientas" class="cristal herramientas" aria-labelledby="t-herramientas">
+      <h2 id="t-herramientas" class="titulo"><svg aria-hidden="true"><use href="#i-herramienta"/></svg>Herramientas<small>esta sesión</small></h2>
+      <ul id="herramientas-lista" class="herramientas-lista"></ul>
+    </section>
+
+    <section id="p-holo" class="cristal holo" aria-label="Holograma decorativo del asistente">
+      <h2 class="titulo"><svg aria-hidden="true"><use href="#i-holo"/></svg><span id="holo-nombre">Jarvis</span><small>holograma</small></h2>
+      <div id="holo-area" class="holo-area" aria-hidden="true"></div>
+    </section>
+
+    <section id="p-voz" class="cristal voz-panel" aria-labelledby="t-voz">
+      <h2 id="t-voz" class="titulo"><svg aria-hidden="true"><use href="#i-hablar"/></svg>Asistente de voz</h2>
+      <div id="onda" class="onda" aria-hidden="true"></div>
+      <p id="voz-estado" class="voz-estado">Micrófono en espera</p>
+      <div id="zona-hablar" class="zona" role="tabpanel" aria-labelledby="tab-hablar" hidden>
+        <div class="voz">
+          <button type="button" id="microfono" class="microfono" aria-pressed="false">Hablar</button>
+          <div class="voz-ajustes">
+            <label>Idioma
+              <select id="idioma">
+                <option value="es-MX">Español de México</option>
+                <option value="es-CO">Español de Colombia</option>
+                <option value="es-419">Español latino</option>
+              </select>
+            </label>
+            <label>Micrófono
+              <select id="modo-micro">
+                <option value="alternar">Pulsar para empezar y parar</option>
+                <option value="mantener">Mantener pulsado mientras hablas</option>
+              </select>
+            </label>
+            <label class="casilla"><input type="checkbox" id="responder-voz" checked> Responder en voz alta</label>
+          </div>
+        </div>
+        <div id="aviso-voz" class="aviso" hidden>
+          <p>Antes de hablar: el audio pasa por el reconocimiento de voz de tu navegador. En Chrome lo procesa Google; en Edge, Microsoft. Brave y Firefox pueden no funcionar. Si no quieres que el audio salga de tu equipo, escribe en el chat.</p>
+          <div class="acciones">
+            <button type="button" id="confirmar-voz">Entendido, activar el micrófono</button>
+            <button type="button" id="cancelar-voz" class="secundario">Cancelar</button>
+          </div>
+        </div>
+        <p id="voz-info" class="voz-info" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="nucleo-zona" aria-label="Núcleo del asistente">
+    <p class="etiqueta-nucleo"><span>Núcleo</span><span id="estado-codigo">Reposo</span></p>
+    <div id="lienzo" class="lienzo"></div>
+    <p id="estado-texto" class="estado-texto" aria-live="polite" data-estado="reposo">En reposo</p>
+    <ol id="bitacora" class="bitacora" aria-label="Bitácora del panel"></ol>
+  </section>
+
+  <div class="col-der">
+    <section id="p-actividad" class="cristal actividad" aria-labelledby="t-actividad">
+      <h2 id="t-actividad" class="titulo"><svg aria-hidden="true"><use href="#i-actividad"/></svg>Registro de acciones<small id="acciones-cuenta">0</small></h2>
+      <ol id="acciones-lista" class="acciones-lista"></ol>
+    </section>
+
+    <section id="conversacion" class="cristal comunicaciones" aria-labelledby="titulo-chat">
+      <h2 id="titulo-chat" class="titulo"><svg aria-hidden="true"><use href="#i-chat"/></svg>Comunicaciones</h2>
+      <ol id="registro" class="registro" role="log" aria-live="off" aria-relevant="additions"></ol>
+      <div class="dock">
+        <div id="zona-escribir" class="zona" role="tabpanel" aria-labelledby="tab-escribir">
+          <form id="formulario">
+            <label for="entrada" class="sr">Escribe tu mensaje</label>
+            <textarea id="entrada" rows="2" maxlength="8000" placeholder="Escribe tu mensaje. Enter envía."></textarea>
+            <button type="submit" id="enviar">Enviar</button>
+          </form>
+        </div>
+        <div id="zona-llamar" class="zona" role="tabpanel" aria-labelledby="tab-llamar" hidden>
+          <p class="apagado">Llamada en vivo: fase 3, para empresas.</p>
+          <p class="pequeno">Esta zona todavía no hace nada. Se configura aparte, con una conversación previa.</p>
+          <button type="button" disabled>Llamar</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="mandos" aria-label="Mandos del panel">
+    <div class="pestanas" role="tablist" aria-label="Modo de hablarle">
+      <button type="button" role="tab" id="tab-escribir" aria-controls="zona-escribir" aria-selected="true"><svg aria-hidden="true"><use href="#i-escribir"/></svg>Escribir</button>
+      <button type="button" role="tab" id="tab-hablar" aria-controls="zona-hablar" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-hablar"/></svg>Hablar</button>
+      <button type="button" role="tab" id="tab-llamar" aria-controls="zona-llamar" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-llamar"/></svg>Llamar<small>fase 3</small></button>
+    </div>
+    <button type="button" id="ver-actividad" class="mando" aria-controls="p-actividad" aria-pressed="true"><svg aria-hidden="true"><use href="#i-actividad"/></svg>Actividad</button>
+    <button type="button" id="ver-sistema" class="mando" aria-controls="p-sistema" aria-pressed="true"><svg aria-hidden="true"><use href="#i-sistema"/></svg>Sistema</button>
+  </nav>
+</main>
+
+<noscript><p class="aviso">Este panel necesita JavaScript para funcionar.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

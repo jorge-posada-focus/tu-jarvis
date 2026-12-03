@@ -1,0 +1,6 @@
+name: confirmar-acciones
+version: "0.1.0"
+description: "Obliga a pedir permiso a la persona antes de que Composio envie, borre, publique, comparta o cobre. Usa el mismo permiso de Hermes que el panel ya muestra, asi que el modelo no puede saltarselo."
+author: "Jarvis"
+provides_hooks:
+  - pre_tool_call
