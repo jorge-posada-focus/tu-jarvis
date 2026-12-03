@@ -68,3 +68,6 @@ Una tarea puede correr un script guardado en `.jarvis\hermes\scripts`, sin llama
 ## Palabra [SILENT]
 
 Si una tarea solo debe escribirte cuando pasa algo, su texto termina en "responde solo [SILENT]". Cuando no hay novedad, Hermes no te manda nada. Sin esa palabra, te llega un "no hay novedades" cada vez.
+
+---
+Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/

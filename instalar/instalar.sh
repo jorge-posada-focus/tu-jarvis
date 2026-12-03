@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
 # Instalador de tu Jarvis para Linux y Mac.
 # Cómo se corre, desde la carpeta del repo:
 #   bash instalar/instalar.sh
@@ -6,6 +7,7 @@
 # Es seguro correrlo otra vez: lo que ya está hecho no se repite ni se rompe.
 # Pensado para no pedir permisos de administrador (pendiente de prueba con el instalador oficial de Hermes).
 
+echo "Tu Jarvis, creado por Jorge Posada (Focus), con ayuda de Claude."
 DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(dirname "$DIR")"
 . "$DIR/lib.sh"

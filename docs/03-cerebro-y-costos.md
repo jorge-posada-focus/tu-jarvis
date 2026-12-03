@@ -90,3 +90,6 @@ Si ya pagas ChatGPT Plus, esa suscripción sale más barata que cualquier clave 
 [sin probar con Hermes 0.23.6: el menú, la opción exacta y el uso de límites de la suscripción. Ver PENDIENTES.md.]
 
 Aviso: volver a correr el instalador pone de nuevo el modelo de tu `.env`. Si usas ChatGPT, pon ese modelo también en `.env`, o vuelve a hacer el paso 2 después de cada instalación.
+
+---
+Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/

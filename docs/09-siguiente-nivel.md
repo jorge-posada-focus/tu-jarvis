@@ -35,3 +35,6 @@ Di "Hey Hermes" y te escucha. Funciona en la app de escritorio de Hermes y en su
 - Un instalador para servidores que incluya el panel. El `instalar.sh` existe, pero la prueba completa en servidor está pendiente.
 
 Si quieres que alguno de estos se pruebe primero, avísalo a quien mantiene el repositorio.
+
+---
+Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/

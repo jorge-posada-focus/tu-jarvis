@@ -1,4 +1,5 @@
-﻿# Instalador de tu Jarvis para Windows (PowerShell 5.1).
+﻿# Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+# Instalador de tu Jarvis para Windows (PowerShell 5.1).
 # Cómo se corre, desde la carpeta del repo:
 #   powershell -ExecutionPolicy Bypass -File instalar\instalar.ps1
 #
@@ -6,6 +7,7 @@
 # Hermes se instala aparte, dentro de .jarvis, y no toca otra instalación de Hermes que tengas.
 
 $ErrorActionPreference = 'Stop'
+Write-Host 'Tu Jarvis, creado por Jorge Posada (Focus), con ayuda de Claude.'
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
 . "$PSScriptRoot\util.ps1"
 

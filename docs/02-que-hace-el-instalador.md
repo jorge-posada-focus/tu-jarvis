@@ -98,3 +98,6 @@ Ninguno toca tus notas ni tu memoria.
 - No configura Telegram por ti: los datos los pones en `.env`.
 - No usa el usuario que deja hablar a cualquiera en Telegram.
 - No crea la fase 3 ni las llamadas. Esas se configuran con Focus.
+
+---
+Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/

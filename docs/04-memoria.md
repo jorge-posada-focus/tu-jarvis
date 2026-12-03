@@ -48,3 +48,6 @@ Si vuelves a correr el instalador, lo reemplaza por la plantilla con tu nombre. 
 
 - El historial de chat no es memoria confiable. Lo que queda de forma estable son los archivos de arriba. [pendiente de verificar cómo maneja Hermes 0.23.6 las sesiones.]
 - Las notas no se resumen solas. Cuando un archivo se llena, Jarvis junta o borra entradas, según la guía. Revisa lo que hay de vez en cuando.
+
+---
+Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/

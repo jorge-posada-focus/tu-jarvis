@@ -46,3 +46,6 @@ Puedes mandarle notas de voz. Según la guía, las transcribe solo. Eso depende 
 - Revisa que el gateway esté corriendo: `instalar\iniciar.ps1` (o `bash instalar/iniciar.sh`).
 - Si cambiaste el token, reinicia el Jarvis: el gateway lee la configuración al arrancar.
 - Si te contesta a ti pero a nadie más, es lo esperado. Si te contesta alguien que no conoces, para el gateway (`parar`), revisa `TELEGRAM_ALLOWED_USERS` y vuelve a arrancar.
+
+---
+Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/

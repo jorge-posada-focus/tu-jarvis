@@ -1,6 +1,6 @@
 # Herramientas conectadas: Composio
 
-Con Composio tu Jarvis puede hacer cosas en tus cuentas: mandar un correo, crear un Google Doc, leer tu bandeja. Sin esto solo conversa y anota. Composio es un servicio aparte, con su propia cuenta, y tú decides qué cuentas le conectas.
+Composio es un enrutador: une a tu agente con miles de plataformas (correo, calendario, hojas de cálculo, CRM, Slack, Notion, redes sociales y muchas más). Tú eliges las que más usas y conectas solo esas. Con eso tu Jarvis puede mandar un correo, crear un documento o leer tu bandeja. Sin esto solo conversa y anota. Gmail y Google Docs son el ejemplo con el que probé esto, no un límite. Composio es un servicio aparte, con su propia cuenta, y tú decides qué cuentas le conectas.
 
 Estado: probado de punta a punta con Gmail y Google Docs en una instalación limpia (3 de diciembre de 2026). Los límites y el precio del plan gratis de Composio no están verificados: míralos en su página antes de usarlo a diario.
 
@@ -24,7 +24,7 @@ HERMES_HOME="$PWD/.jarvis/hermes" hermes mcp add composio --url https://connect.
 1. Hermes abre la página de Composio en tu navegador. Entra con tu cuenta (o crea una) y acepta el permiso. Python tarda entre 10 y 30 segundos en arrancar: espera sin cerrar la terminal.
 2. Si la terminal pregunta si habilitas las herramientas de Composio, responde `Y` y Enter. Si no respondes, no se guarda nada.
 3. Reinicia tu Jarvis: `instalar\parar.ps1` y luego `instalar\iniciar.ps1` (o `bash instalar/parar.sh` y `bash instalar/iniciar.sh`).
-4. Pídele a tu Jarvis que conecte Gmail y Google Docs. Composio te manda a otra página para dar el permiso de Google. Eso también lo apruebas tú.
+4. Pídele a tu Jarvis que conecte las plataformas que uses (Gmail y Google Docs, o la que prefieras). Composio te manda a otra página para dar el permiso de Google. Eso también lo apruebas tú.
 
 Si el navegador no se abre, copia el enlace que imprime la terminal. Cada intento genera un enlace nuevo.
 
@@ -47,3 +47,6 @@ Dos límites que conviene saber:
 Escríbele: "Envíame un correo de prueba a mi propia dirección". Debe salir la tarjeta. Rechaza una vez: no debe salir nada. Acepta otra: llega el correo.
 
 Para ver si el plugin está activo: `hermes plugins list` con `HERMES_HOME` apuntando a tu carpeta.
+
+---
+Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/

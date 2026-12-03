@@ -63,3 +63,6 @@ Antes de actualizar, haz la copia de seguridad.
 - No revisa lo que el modelo responde. Confía en lo que lees y en tus permisos.
 - Las aprobaciones de acciones que el panel reciba de Hermes se muestran a ti. Ninguna se aprueba sola. La forma de responderlas en el panel todavía no está probada.
 - Una tarea programada no puede crear otras tareas. Eso se pide desde el chat, y se puede revisar.
+
+---
+Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/

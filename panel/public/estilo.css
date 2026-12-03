@@ -1,3 +1,4 @@
+/* Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/ */
 /* Panel del asistente: visor de mando. Azul casi negro, cian eléctrico y un solo color de alerta.
    Todo el color sale de --acento: app.js lo pone desde PANEL_COLOR (por defecto #3fd9ff).
    Para verde fósforo: PANEL_COLOR=#6bff9a en el .env (también va bien #19b8ff, más azul).
@@ -1682,3 +1683,8 @@ html[data-animacion="si"] .segundos {
     display: none;
   }
 }
+
+/* firma de autoría: discreta, siempre visible */
+.firma{position:fixed;right:12px;bottom:6px;z-index:5;font:500 10.5px/1.2 ui-monospace,"DM Mono",monospace;letter-spacing:.04em;color:rgba(160,200,220,.55);pointer-events:none}
+.firma a{color:inherit;pointer-events:auto;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:700px){.firma{position:static;text-align:center;padding:10px 12px 14px}}

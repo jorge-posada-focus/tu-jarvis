@@ -1,3 +1,4 @@
+// Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
 // Modo demostración (?demo=1). Recorre un guion fijo por los estados del panel.
 // No llama a Hermes, no usa el micrófono ni la voz. Sirve para capturas y video.
 // Los nombres de herramientas imitan la forma de los eventos reales de Hermes (tool, label, status).

@@ -51,3 +51,6 @@ Lo mismo vale para cualquier otro comando `hermes` de estas páginas (`cron`, `p
 - Los PID y los registros de arranque: `.jarvis\run` y `.jarvis\logs`.
 
 Todo lo que está dentro de `.jarvis` es local y no se sube a git.
+
+---
+Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/

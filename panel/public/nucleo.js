@@ -1,3 +1,4 @@
+// Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
 // Escena del panel en un solo canvas 2D a pantalla completa, sin librerías:
 // fondo (luces desenfocadas, niebla, rejilla en perspectiva), marco del visor, conectores
 // entre paneles y núcleo, el núcleo, la onda de voz y el holograma decorativo.

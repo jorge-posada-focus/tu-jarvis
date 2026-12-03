@@ -1,4 +1,5 @@
-﻿# Para tu Jarvis: el panel y el gateway de Hermes. No borra nada.
+﻿# Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+# Para tu Jarvis: el panel y el gateway de Hermes. No borra nada.
 # Cómo se corre, desde la carpeta del repo:
 #   powershell -ExecutionPolicy Bypass -File instalar\parar.ps1
 # Si ya estaba parado, no pasa nada. Hermes y el panel corren ocultos: esto es la forma de cerrarlos.

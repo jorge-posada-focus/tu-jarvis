@@ -57,3 +57,6 @@ Si cambiaste `PANEL_PUERTO` en el `.env` del servidor, cambia los dos números d
 - No abre el panel en internet. No lo hagas: las claves del `.env` son contraseñas.
 - No cambia el costo de la voz ni del modelo: esos siguen igual que en la fase 2.
 - Hermes en el servidor tiene el mismo acceso a sus propios archivos. Revisa [07-seguridad.md](07-seguridad.md) antes de dejarlo corriendo solo.
+
+---
+Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/

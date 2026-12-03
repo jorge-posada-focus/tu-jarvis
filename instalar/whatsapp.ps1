@@ -1,3 +1,4 @@
+# Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
 # Conecta tu Jarvis a WhatsApp con el puente de Hermes (Baileys, librería no oficial).
 # Cómo se corre, desde la carpeta del repo:
 #   powershell -ExecutionPolicy Bypass -File instalar\whatsapp.ps1

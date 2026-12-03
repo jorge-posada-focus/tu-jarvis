@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
 # Para tu Jarvis: el panel y el gateway de Hermes. No borra nada.
 # Cómo se corre, desde la carpeta del repo:
 #   bash instalar/parar.sh

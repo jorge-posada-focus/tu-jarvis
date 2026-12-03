@@ -1,3 +1,4 @@
+// Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
 // Vincula WhatsApp: corre el puente de Hermes en modo emparejamiento, dibuja el QR en una
 // página que se abre en el navegador y espera a que lo escanees.
 // Uso: node whatsapp-qr.mjs <carpeta-del-puente> <carpeta-de-sesion> <archivo-html> [--sin-abrir]

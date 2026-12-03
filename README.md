@@ -1,12 +1,18 @@
 # Tu Jarvis
 
+Creado por Jorge Posada (Focus), con ayuda de Claude. Más en [AUTORIA.md](AUTORIA.md).
+
 Un asistente personal con IA que corre en tu computador. Por dentro usa Hermes Agent; por fuera tiene un panel para escribirle desde el navegador y, si quieres, una tarea que te escribe a las 6:00 a. m.
 
 Guía paso a paso en la página: https://recursos.focusagents.cloud/tu-propio-jarvis/ (incluye una versión para armarlo tú mismo, sin descargar este repositorio).
 
 Estado: fase beta. Funciona, pero todavía se está probando y puede fallar en algún paso. Lo que falta probar está en [PENDIENTES.md](PENDIENTES.md).
 
+Si algo está mal, no debería estar o no se entiende, dímelo con confianza y con gusto lo corrijo. Puedes abrir un aviso en [Issues](https://github.com/jorge-posada-focus/tu-jarvis/issues) o escribirme desde la página guía.
+
 Es tuyo: personalízalo como quieras. Cámbiale el nombre, el color, la voz, las tareas y la personalidad, quítale lo que no necesites o cámbiale el código. No tienes que seguir mi forma. Si algo te sirve más de otra manera, hazlo.
+
+Este mismo Jarvis se puede llevar a negocios como asistente operativo y cobrarse como instalación (mi referencia, subjetiva: hasta más de 200 USD). Es el objetivo de la fase 3 de la guía.
 
 ## Antes de empezar
 

@@ -72,3 +72,6 @@ Los modelos gratis tienen un límite que pone su proveedor. Espera unos minutos,
 ## Algo no está en esta lista
 
 Corre `hermes doctor` y `hermes --help` (la ayuda de la versión que tienes instalada), en los dos casos con `HERMES_HOME` apuntando a `.jarvis\hermes`. Hermes cambia seguido: si un comando de esta carpeta ya no existe, la ayuda muestra el nuevo.
+
+---
+Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/

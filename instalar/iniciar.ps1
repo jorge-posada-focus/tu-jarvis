@@ -1,4 +1,5 @@
-﻿# Arranca tu Jarvis: el gateway de Hermes y el panel. Abre el panel en el navegador.
+﻿# Tu Jarvis · creado por Jorge Posada (Focus), con ayuda de Claude · https://recursos.focusagents.cloud/tu-propio-jarvis/
+# Arranca tu Jarvis: el gateway de Hermes y el panel. Abre el panel en el navegador.
 # Cómo se corre, desde la carpeta del repo:
 #   powershell -ExecutionPolicy Bypass -File instalar\iniciar.ps1
 # Los dos corren ocultos, en segundo plano. Para cerrarlos, usa instalar\parar.ps1.
