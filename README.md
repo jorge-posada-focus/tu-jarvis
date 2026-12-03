@@ -6,7 +6,7 @@ Un asistente personal con IA que corre en tu computador. Por dentro usa Hermes A
 
 Guía paso a paso en la página: https://recursos.focusagents.cloud/tu-propio-jarvis/ (incluye una versión para armarlo tú mismo, sin descargar este repositorio).
 
-Estado: fase beta. Funciona, pero todavía se está probando y puede fallar en algún paso. Lo que falta probar está en [PENDIENTES.md](PENDIENTES.md).
+Estado: fase beta. Funciona, pero todavía se está probando y puede fallar en algún paso.
 
 Si algo está mal, no debería estar o no se entiende, dímelo con confianza y con gusto lo corrijo. Puedes abrir un aviso en [Issues](https://github.com/jorge-posada-focus/tu-jarvis/issues) o escribirme desde la página guía.
 
